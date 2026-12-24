@@ -1,0 +1,4 @@
+edge_tts:
+  male_voice: ru-RU-DmitryNeural
+  female_voice: ru-RU-SvetlanaNeural
+  phrase: "Съешь ещё этих мягких французских булок, да выпей же чаю"
