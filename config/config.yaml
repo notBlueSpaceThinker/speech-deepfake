@@ -1,4 +1,6 @@
-edge_tts:
-  male_voice: ru-RU-DmitryNeural
-  female_voice: ru-RU-SvetlanaNeural
+silero_tts:
+  model_url: "https://models.silero.ai/models/tts/ru/v4_ru.pt"
+  sample_rate: 48000
+  male_voice: "aidar"
+  female_voice: "baya"
   phrase: "Съешь ещё этих мягких французских булок, да выпей же чаю"
