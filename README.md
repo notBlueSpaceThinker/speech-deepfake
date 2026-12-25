@@ -1,8 +1,8 @@
-# Voice Timbre Mixer (`Silero TTS` + `OpenVoice v2` + `Whisper`)
+# Voice Timbre Mixer
 
 Учебный проект по синтезу новых уникальных голосов без записи дикторов через смешивание эмбеддингов тембра с автоматической оценкой разборчивости речи через ASR и интерактивным демо на Streamlit.
 
-📓 **Основной ноутбук с экспериментами и оценкой качества:** [`notebooks/examples.ipynb`](notebooks/examples.ipynb)
+**Основной ноутбук с экспериментами и оценкой качества:** [`notebooks/examples.ipynb`](notebooks/examples.ipynb)
 
 ## Проблематика
 
