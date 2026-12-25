@@ -12,9 +12,6 @@ jobs:
   ruff_check:
     name: Check folder
     runs-on: ubuntu-latest
-    defaults:
-      run:
-        working-directory: llms
 
     steps:
       - name: Checkout repository
@@ -25,7 +22,7 @@ jobs:
         with:
           python-version: "3.15"
           enable-cache: true
-          cache-dependency-glob: "llms/uv.lock"
+          cache-dependency-glob: "uv.lock"
 
       - name: Run Ruff check
-        run: uv run --frozen python ../scripts/ruff_check.py
+        run: uv run --frozen python scripts/ruff_check.py
