@@ -1,3 +1,4 @@
+import importlib
 import sys
 import types
 
@@ -9,6 +10,6 @@ sys.modules.setdefault(
     "wavmark", types.SimpleNamespace(load_model=lambda: types.SimpleNamespace(to=lambda _: None))
 )
 
-from openvoice.api import ToneColorConverter
+ToneColorConverter = importlib.import_module("openvoice.api").ToneColorConverter
 
 __all__ = ["ToneColorConverter"]

@@ -88,6 +88,7 @@ def compute_asr_metrics(reference_text: str, hypothesis_text: str) -> dict:
         "alignment": jiwer.visualize_alignment(word_metrics),
     }
 
+
 def evaluate_sample(audio_path: Path | str, reference_text: str) -> dict:
     hypothesis_text = transcribe(audio_path)
     metrics = compute_asr_metrics(reference_text, hypothesis_text)

@@ -9,8 +9,8 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  check_llms:
-    name: Check LLM folder
+  ruff_check:
+    name: Check folder
     runs-on: ubuntu-latest
     defaults:
       run:
