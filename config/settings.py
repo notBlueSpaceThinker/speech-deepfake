@@ -15,6 +15,13 @@ class SileroTTSConfig(BaseModel):
     phrase: str
 
 
+class OpenVoiceConfig(BaseModel):
+    config_url: str
+    checkpoint_url: str
+    sample_rate: int
+    tau: float
+
+
 class Settings(BaseSettings):
     model_config = SettingsConfigDict(yaml_file=CONFIG_YAML_PATH)
 
@@ -26,6 +33,7 @@ class Settings(BaseSettings):
         else "cpu"
     )
     silero_tts: SileroTTSConfig
+    openvoice: OpenVoiceConfig
 
     @classmethod
     def settings_customise_sources(cls, settings_cls, **kwargs):

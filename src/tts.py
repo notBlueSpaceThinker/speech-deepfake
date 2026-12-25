@@ -29,4 +29,3 @@ def generate_base_audio(text: str, voice: str, out_path: Path) -> Path:
     )
     sf.write(out_path, audio.cpu().numpy(), settings.silero_tts.sample_rate)
     return out_path
-

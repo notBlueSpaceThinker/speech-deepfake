@@ -4,3 +4,9 @@ silero_tts:
   male_voice: "aidar"
   female_voice: "baya"
   phrase: "Съешь ещё этих мягких французских булок, да выпей же чаю"
+
+openvoice:
+  config_url: "https://huggingface.co/myshell-ai/OpenVoiceV2/resolve/main/converter/config.json"
+  checkpoint_url: "https://huggingface.co/myshell-ai/OpenVoiceV2/resolve/main/converter/checkpoint.pth"
+  sample_rate: 22050
+  tau: 0.3
