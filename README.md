@@ -1,25 +1,54 @@
+# Voice Timbre Mixer (`Silero TTS` + `OpenVoice v2` + `Whisper`)
 
-# Project name
+Учебный проект по синтезу новых уникальных голосов без записи дикторов через смешивание эмбеддингов тембра с автоматической оценкой разборчивости речи через ASR и интерактивным демо на Streamlit.
 
-From one to three sentences: who has the problem, and what this project does about it.
+📓 **Основной ноутбук с экспериментами и оценкой качества:** [`notebooks/examples.ipynb`](notebooks/examples.ipynb)
 
-[Live demo](https://example.com/your-demo) | [Demo video](https://example.com/your-video)
+## Проблематика
 
-![What the demo looks like](screenshot.png)
+Создание нового голоса для озвучки обычно требует привлечения актёра и студийной записи. Вместо этого можно извлекать векторы тембра из уже существующих записей, смешивать их с заданным весом $\alpha \in [0, 1]$ и переносить полученный гибридный тембр на речь базового TTS.
 
-## The problem
+## Архитектура
 
-Two or three sentences. Who is affected, and what do they do today?
+```text
+Текст ──► normalize_for_tts ──► Silero TTS v4 ──► base.wav (48 kHz)
+                                                       │
+Voice 1 ──► OpenVoice extract_se ──► se_1 ──┐          ▼
+                                            ├──► LERP / SLERP(α) ──► OpenVoice convert ──► hybrid.wav (22.05 kHz)
+Voice 2 ──► OpenVoice extract_se ──► se_2 ──┘                                                   │
+                                                                                                ▼
+                                                                           faster-whisper (16 kHz) + jiwer
+                                                                           WER / CER / S / D / I + Speaker Similarity
+```
 
-## Setup
+## Стек
+
+- **TTS:** Silero TTS v4 (`v4_ru.pt`, локальный инференс)
+- **Voice Conversion / Timbre Extraction:** OpenVoice v2 (`ToneColorConverter`)
+- **ASR & Metrics:** `faster-whisper` (`small`), `jiwer` (WER / CER / alignment), `num2words`, `librosa`, `soundfile`
+- **Config & UI:** `pydantic-settings` + YAML, `streamlit`, `pandas`, `matplotlib`
+
+## Установка и запуск
 
 ```bash
-uv add .
-uv run python main.py
+uv sync
+uv pip install --no-deps git+https://github.com/myshell-ai/OpenVoice.git
 ```
-## Stack
 
-Python, Go, Fast api and so on
-## Architecture
+Веса `Silero v4_ru.pt`, `OpenVoice v2` (HuggingFace) и `faster-whisper small` скачиваются автоматически в `models/` при первом запуске.
 
-Schemas of how project working and some dependencies (may be additional features)
+### Запуск интерактивного демо (Streamlit)
+
+```bash
+uv run streamlit run app.py
+```
+
+### Ноутбук с экспериментами
+
+Основной воспроизводимый ноутбук с загрузкой данных, проверкой аудио, оценкой ASR (`WER` / `CER`), экспериментами и дизайном MOS-опроса находится здесь: [`notebooks/examples.ipynb`](notebooks/examples.ipynb).
+
+### Проверка кода (Ruff)
+
+```bash
+uv run python scripts/ruff_check.py
+```

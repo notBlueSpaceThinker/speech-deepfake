@@ -35,17 +35,51 @@ def extract_se(wav_path: Path | str) -> torch.Tensor:
     return load_converter().extract_se([str(wav_path)])
 
 
+def mix_lerp(
+    embedding_1: torch.Tensor,
+    embedding_2: torch.Tensor,
+    alpha: float = 0.5,
+) -> torch.Tensor:
+    return (1.0 - alpha) * embedding_1 + alpha * embedding_2
+
+
+def mix_slerp(
+    embedding_1: torch.Tensor,
+    embedding_2: torch.Tensor,
+    alpha: float = 0.5,
+) -> torch.Tensor:
+    vector_1 = embedding_1.flatten()
+    vector_2 = embedding_2.flatten()
+    unit_1 = vector_1 / vector_1.norm().clamp(min=1e-8)
+    unit_2 = vector_2 / vector_2.norm().clamp(min=1e-8)
+    omega = torch.acos(torch.clamp(torch.dot(unit_1, unit_2), -1.0, 1.0))
+    if omega.abs() < 1e-6:
+        mixed = (1.0 - alpha) * vector_1 + alpha * vector_2
+    else:
+        sin_omega = torch.sin(omega)
+        mixed = (torch.sin((1.0 - alpha) * omega) / sin_omega) * vector_1 + (
+            torch.sin(alpha * omega) / sin_omega
+        ) * vector_2
+    return mixed.view_as(embedding_1)
+
+
 def mix_voices(
     base_wav: Path | str,
     voice_1: Path | str,
     voice_2: Path | str,
     out_path: Path,
     alpha: float = 0.5,
+    method: str = "lerp",
 ) -> Path:
     se_base = extract_se(base_wav)
     se_1 = extract_se(voice_1)
     se_2 = extract_se(voice_2)
-    se_mix = (1.0 - alpha) * se_1 + alpha * se_2
+    if method == "slerp":
+        se_mix = mix_slerp(se_1, se_2, alpha=alpha)
+    elif method == "lerp":
+        se_mix = mix_lerp(se_1, se_2, alpha=alpha)
+    else:
+        raise ValueError(f"Unknown mixing method: {method!r}. Expected 'lerp' or 'slerp'.")
     return convert_voice(base_wav, src_se=se_base, tgt_se=se_mix, out_path=out_path)
 
 
