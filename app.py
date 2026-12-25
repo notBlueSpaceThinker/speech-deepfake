@@ -13,6 +13,7 @@ st.set_page_config(page_title="Voice Timbre Mixer", layout="wide")
 
 st.title("Смешивание тембров голоса")
 
+
 def _save_uploaded(uploaded_file, target_name: str) -> Path:
     DEMO_DIR.mkdir(parents=True, exist_ok=True)
     suffix = Path(uploaded_file.name).suffix or ".wav"
