@@ -10,3 +10,9 @@ openvoice:
   checkpoint_url: "https://huggingface.co/myshell-ai/OpenVoiceV2/resolve/main/converter/checkpoint.pth"
   sample_rate: 22050
   tau: 0.3
+
+whisper:
+  model_size: "small"
+  language: "ru"
+  compute_type: "int8"
+  sample_rate: 16000

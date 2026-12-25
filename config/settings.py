@@ -22,6 +22,13 @@ class OpenVoiceConfig(BaseModel):
     tau: float
 
 
+class WhisperConfig(BaseModel):
+    model_size: str
+    language: str
+    compute_type: str
+    sample_rate: int
+
+
 class Settings(BaseSettings):
     model_config = SettingsConfigDict(yaml_file=CONFIG_YAML_PATH)
 
@@ -34,6 +41,7 @@ class Settings(BaseSettings):
     )
     silero_tts: SileroTTSConfig
     openvoice: OpenVoiceConfig
+    whisper: WhisperConfig
 
     @classmethod
     def settings_customise_sources(cls, settings_cls, **kwargs):
